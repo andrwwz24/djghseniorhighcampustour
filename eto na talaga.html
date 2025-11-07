@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Virtual Campus Tour</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: 
+        linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+        url('./upscalemedia-transformed (1).jpeg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 350px;
+      width: 100%;
+      animation: fadeSlideUp 1.5s ease forwards;
+      opacity: 0;
+    }
+
+    .logo {
+      width: 180px;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.2s;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #ffffff, #80bfff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    .slogan {
+      font-weight: 600;
+      font-size: 16px;
+      color: #d6eaff;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.6s;
+    }
+
+    .description {
+      font-size: 14px;
+      color: #e6e6e6;
+      margin-bottom: 18px;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.8s;
+    }
+
+    .tour-button {
+      background: linear-gradient(135deg, #0073e6, #00bfff);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 15px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 1s;
+    }
+
+    .tour-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+      background: linear-gradient(135deg, #339cff, #66d9ff);
+    }
+
+    /* ✅ Contact section */
+    .contact-row {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      width: 100%;
+      flex-wrap: nowrap;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 1.2s;
+    }
+
+    .contact-left,
+    .contact-right {
+      background: linear-gradient(135deg, #0073e6, #00bfff);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
+      flex: 0 1 auto;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-left:hover,
+    .contact-right:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .contact-row {
+        flex-direction: row;
+        justify-content: space-evenly;
+        gap: 10px;
+      }
+
+      .contact-left,
+      .contact-right {
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .info-section {
+      background-color: #f9fbff;
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap-reverse;
+      padding: 80px 40px;
+      width: 100%;
+      animation: fadeIn 2s ease forwards;
+      opacity: 0;
+      animation-delay: 1s;
+      gap: 40px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .info-img {
+      flex: 1;
+      min-width: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .info-img img {
+      max-width: 90%;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .info-img img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+    }
+
+    .info-text {
+      flex: 1;
+      min-width: 300px;
+      max-width: 600px;
+      text-align: left;
+    }
+
+    .info-text h2 {
+      font-size: 30px;
+      color: #004080;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .info-text h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #0073e6;
+      margin-top: 8px;
+      border-radius: 2px;
+    }
+
+    .info-text p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #444;
+      text-align: justify;
+    }
+
+    @media (max-width: 768px) {
+      .info-section {
+        flex-direction: column;
+        padding: 50px 20px;
+        text-align: center;
+        gap: 25px;
+      }
+
+      .info-text {
+        text-align: center;
+      }
+
+      .info-text h2::after {
+        margin: 8px auto;
+      }
+
+      .info-img img {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="container">
+      <img src="logo1.png" alt="School Logo" class="logo" />
+      <h1>Welcome to Don Jesus Gonzales Senior High School</h1>
+      <p class="slogan">"Fostering Knowledge, Inspiring Learners"</p>
+      <p class="description">Take a step inside our campus through a virtual experience.</p>
+      <button class="tour-button" onclick="window.open('https://tour.panoee.net/690dbb0628d9f291ed36e8ce', '_blank')">Open Virtual Tour</button>
+
+      <div class="contact-row">
+        <div class="contact-left">📞 : 0961 584 2520</div>
+        <div class="contact-right">✉️ : 300905@deped.gov.ph</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <div class="info-img">
+      <img src="Info1.jpg" alt="School Campus">
+    </div>
+    <div class="info-text">
+      <h2>About Our Campus</h2>
+      <p>
+        Don Jesus Gonzales Senior High School is an integrated educational institution with Grade 11 to Grade 12 levels including Academic and TVL Strand located at   NHA Pandacaqui, Mexico, Pampanga.
+      </p>
+    </div>
+  </section>
+
+</body>
+</html>
